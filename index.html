@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과제 관리 서비스 - 대시보드</title>
+  <meta name="description" content="AI 기반의 스마트한 대학 과제 관리 및 일정 대시보드 서비스">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background decorative elements for premium gradient bubbles -->
+  <div class="bg-blur-container">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area" id="logo-btn">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="logo-text">과제 관리 서비스</span>
+      </div>
+      <div class="user-profile">
+        <div class="avatar">
+          <span>지현</span>
+        </div>
+        <span class="username">김지현</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="app-main">
+    
+    <!-- VIEW 1: Dashboard View -->
+    <section id="dashboard-view" class="app-view active">
+      <div class="view-header">
+        <div class="title-group">
+          <h1 class="view-title">과제 대시보드</h1>
+          <p class="view-subtitle">수강 중인 과목의 과제 일정과 제출 현황을 한눈에 관리하세요.</p>
+        </div>
+        <button class="btn btn-primary animate-hover" id="btn-go-add">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="btn-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          공지에서 과제 추가
+        </button>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <!-- Card 1: 가장 가까운 마감 -->
+        <div class="stat-card urgent">
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="stat-label">가장 가까운 마감</span>
+              <span class="stat-icon urgent">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value-container">
+              <div class="stat-value" id="stat-urgent-value">D-1</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: 진행 중 -->
+        <div class="stat-card in-progress">
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="stat-label">진행 중</span>
+              <span class="stat-icon in-progress">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value-container">
+              <div class="stat-value" id="stat-inprogress-value">2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: 제출 완료 -->
+        <div class="stat-card completed">
+          <div class="card-inner">
+            <div class="card-header">
+              <span class="stat-label">제출 완료</span>
+              <span class="stat-icon completed">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value-container">
+              <div class="stat-value" id="stat-completed-value">3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task List Container -->
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">마감일 순 과제</h2>
+          <div class="filter-tabs">
+            <button class="tab-btn active" data-filter="all">전체</button>
+            <button class="tab-btn" data-filter="진행 중">진행 중</button>
+            <button class="tab-btn" data-filter="미착수">미착수</button>
+            <button class="tab-btn" data-filter="제출 완료">제출 완료</button>
+          </div>
+        </div>
+        
+        <div class="task-list" id="task-list-container">
+          <!-- Dynamically generated rows will be placed here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Add from Notice View -->
+    <section id="add-notice-view" class="app-view">
+      <div class="view-header">
+        <div class="title-group">
+          <h1 class="view-title">공지에서 과제 추가</h1>
+          <p class="view-subtitle">AI가 줄글 형태의 공지사항에서 과제 핵심 정보를 자동으로 파악하여 초안을 생성합니다.</p>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <!-- Left panel: Original Notice -->
+        <div class="layout-panel left-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">공지 원문</h3>
+          </div>
+          <div class="panel-body">
+            <textarea id="notice-textarea" class="form-textarea" placeholder="수업 게시판의 공지사항 글을 여기에 복사하여 붙여넣으세요.&#10;예:&#10;다음주 금요일(7/10) 밤 11시 59분까지 디지털업무혁신 과제인 서비스 기획서를 PDF 파일 형식으로 이메일로 제출해 주시기 바랍니다."></textarea>
+            <button class="btn btn-secondary animate-hover" id="btn-generate-draft">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="btn-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+              정보 초안 만들기
+            </button>
+          </div>
+        </div>
+
+        <!-- Right panel: Draft Form -->
+        <div class="layout-panel right-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">초안 편집</h3>
+          </div>
+          <div class="panel-body">
+            <div class="notice-info-banner">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="banner-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>아래 내용은 초안입니다. 원문과 비교해 수정하세요.</span>
+            </div>
+
+            <form id="draft-form" class="form-grid">
+              <div class="form-group full-width">
+                <label for="draft-subject" class="form-label">과목명</label>
+                <input type="text" id="draft-subject" class="form-input" required placeholder="과목명을 입력하세요">
+              </div>
+
+              <div class="form-group full-width">
+                <label for="draft-title" class="form-label">과제명</label>
+                <input type="text" id="draft-title" class="form-input" required placeholder="과제 내용을 입력하세요">
+              </div>
+
+              <div class="form-group">
+                <label for="draft-deadline" class="form-label">마감일</label>
+                <input type="text" id="draft-deadline" class="form-input" required placeholder="YYYY-MM-DD HH:MM">
+              </div>
+
+              <div class="form-group">
+                <label for="draft-method" class="form-label">제출 방법</label>
+                <input type="text" id="draft-method" class="form-input" placeholder="예: PDF 업로드, LMS 직접 제출">
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary animate-hover" id="btn-save-draft">확인 후 저장</button>
+                <button type="button" class="btn btn-outline animate-hover" id="btn-cancel-draft">취소</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Assignment Detail View -->
+    <section id="detail-view" class="app-view">
+      <div class="view-header">
+        <div class="title-group">
+          <h1 class="view-title">과제 상세</h1>
+          <p class="view-subtitle">등록된 과제의 상세 정보를 조회하고 수정할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <!-- Left panel: Detail Edit Form -->
+        <div class="layout-panel left-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">과제 정보</h3>
+          </div>
+          <div class="panel-body">
+            <form id="detail-form" class="form-grid">
+              <input type="hidden" id="detail-id">
+              
+              <div class="form-group full-width">
+                <label for="detail-subject" class="form-label">과목명</label>
+                <input type="text" id="detail-subject" class="form-input" required>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="detail-title" class="form-label">과제명</label>
+                <input type="text" id="detail-title" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label for="detail-deadline" class="form-label">마감일</label>
+                <input type="text" id="detail-deadline" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label for="detail-status" class="form-label">상태</label>
+                <select id="detail-status" class="form-select">
+                  <option value="미착수">미착수</option>
+                  <option value="진행 중">진행 중</option>
+                  <option value="제출 완료">제출 완료</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="detail-method" class="form-label">제출 방법</label>
+                <input type="text" id="detail-method" class="form-input">
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary animate-hover" id="btn-save-detail">수정 내용 저장</button>
+                <button type="button" class="btn btn-outline animate-hover" id="btn-back-to-list">목록으로</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right panel: Associated Notice -->
+        <div class="layout-panel right-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">공지 원문</h3>
+          </div>
+          <div class="panel-body flex-column">
+            <div id="detail-notice-content" class="notice-display-box">
+              <!-- Dynamically populated notice text -->
+            </div>
+            
+            <div class="notice-info-banner">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="banner-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>자동으로 만든 정보는 원문과 비교한 뒤 저장합니다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
